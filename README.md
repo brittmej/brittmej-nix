@@ -1,0 +1,2 @@
+## Selecting a previous generation
+To select a previous generation, hold the spacebar during the boot process. The nix generation selector will appear, and you can use the up and down arrow keys to change your selection. Press enter on the previous generation that you want to load.
