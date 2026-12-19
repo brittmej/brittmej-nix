@@ -47,6 +47,12 @@ in
       enable-hot-corners = false; # no surprise overview from bumping the corner
     };
 
+    "org/gnome/desktop/background" = {
+      picture-uri = "file://${./dawn.svg}";
+      picture-uri-dark = "file://${./dawn.svg}";
+      picture-options = "zoom";
+    };
+
     # Mac-style window buttons on the left.
     "org/gnome/desktop/wm/preferences" = {
       button-layout = "close,minimize,maximize:";
@@ -63,6 +69,7 @@ in
         "firefox.desktop"
         "org.gnome.Nautilus.desktop"
         "org.gnome.Calendar.desktop"
+        "io.github.alfredricker.NixGui.desktop"
         "org.gnome.Settings.desktop"
       ];
     };

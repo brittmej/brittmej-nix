@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="3840" height="2160">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#45356f"/><stop offset=".38" stop-color="#b579aa"/>
+      <stop offset=".65" stop-color="#ffc2bd"/><stop offset="1" stop-color="#ffdeb7"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fffad5"/><stop offset="1" stop-color="#ffeccc" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1=".3" y1="0" x2=".6" y2="1">
+      <stop stop-color="#fff5ed" stop-opacity=".9"/><stop offset=".045" stop-color="#ffb8c0" stop-opacity=".6"/>
+      <stop offset=".35" stop-color="#b474a8" stop-opacity=".32"/><stop offset=".8" stop-color="#583373" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#342359"/>
+    </linearGradient>
+    <linearGradient id="rim"><stop stop-color="#ffaaba"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#e3dfff" stop-opacity=".25"/></linearGradient>
+    <path id="wave" d="M-400 770 C410 1190 580 205 1210 425 S1860 970 2440 160 L2440 1800 H-400Z"/>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="1190" cy="450" rx="800" ry="710" fill="url(#light)"/>
+  <g fill="url(#glass)" stroke="url(#rim)" stroke-width="3">
+    <use href="#wave" transform="translate(120 -115)"/>
+    <use href="#wave" transform="translate(1920 95) scale(-1 1)"/>
+    <use href="#wave" transform="translate(-200 180)"/>
+    <use href="#wave" transform="translate(2010 310) scale(-1 1)"/>
+  </g>
+</svg>
