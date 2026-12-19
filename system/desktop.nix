@@ -1,8 +1,8 @@
 { pkgs, username, ... }:
 {
-  # Umbriel + Noctalia desktop from the penumbra flake: tiled windows, the
-  # Noctalia login screen (it follows her theme), Luciole file manager,
-  # fonts, icons and the noctalia.cachix.org binary cache.
+  # Umbriel + Noctalia desktop from the penumbra flake: the Noctalia login
+  # screen (it follows her theme) and the noctalia.cachix.org binary cache.
+  # Fonts, icons and Luciole come from the brittfred flake.
   programs.penumbra = {
     enable = true;
     users = [ username ];

@@ -1,5 +1,6 @@
 # Her Umbriel + Noctalia desktop. The shared base (binds, media keys,
-# workspaces) comes from penumbra; the look comes from the theme she picks:
+# workspaces) comes from the brittfred flake; the look comes from the theme
+# she picks:
 #   penumbra list / penumbra apply <theme> / penumbra set <component> <id>
 # Themes live in github.com/alfredricker/brittfred-themes and are pulled
 # hourly into ~/.local/share/penumbra/themes, so new ones need no rebuild.

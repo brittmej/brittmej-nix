@@ -13,6 +13,9 @@
     # their own unstable nixpkgs pins so noctalia.cachix.org has their builds.
     penumbra.url = "github:alfredricker/penumbra";
     penumbra.inputs.nixpkgs.follows = "nixpkgs";
+    # Our shared look: themes, wallpapers (read at runtime) and the Nix side
+    # both machines share (keybinds, fonts, icon themes).
+    brittfred.url = "github:alfredricker/brittfred-themes";
   };
 
   outputs =
@@ -32,6 +35,7 @@
         modules = [
           disko.nixosModules.disko
           inputs.penumbra.nixosModules.default
+          inputs.brittfred.nixosModules.default
           ./system/configuration.nix
 
           home-manager.nixosModules.home-manager
@@ -39,7 +43,10 @@
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;
             home-manager.extraSpecialArgs = { inherit inputs username; };
-            home-manager.sharedModules = [ inputs.penumbra.homeModules.default ];
+            home-manager.sharedModules = [
+              inputs.penumbra.homeModules.default
+              inputs.brittfred.homeModules.default
+            ];
             home-manager.users.${username} = ./home/home.nix;
           }
         ];
