@@ -1,6 +1,6 @@
 { inputs, username, ... }:
 {
-  imports = [ ./gnome.nix ./nix-gui/home-manager.nix ];
+  imports = [ ./desktop.nix ./nix-gui/home-manager.nix ]; # desktop.nix replaces gnome.nix
 
   home.username = username;
   home.homeDirectory = "/home/${username}";

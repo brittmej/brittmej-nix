@@ -8,7 +8,7 @@
   imports = [
     ./boot.nix
     ./disko.nix
-    ./gnome.nix
+    ./desktop.nix # Umbriel + Noctalia (replaces gnome.nix)
   ];
 
   # Hardware detection. Generated at install time by:
@@ -79,7 +79,12 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "docker"
+      "audio"
+      "jackaudio"
+      "i2c"
     ];
+    shell = pkgs.fish;
     # Only needed for admin prompts (e.g. adding a printer); she can change it
     # in Settings → System → Users.
     initialPassword = "changeme";
