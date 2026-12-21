@@ -4,7 +4,7 @@
 {
   disko.devices.disk.main = {
     type = "disk";
-    device = "/dev/nvme0n1";
+    device = "/dev/disk/by-id/nvme-ADATA_LEGEND_800_GOLD_2N392L225AYE";
     content = {
       type = "gpt";
       partitions = {
