@@ -2,8 +2,10 @@
 
 # Umbriel compositor: her binds, layout and window rules. The shared base
 # comes from the brittfred flake (brittfred-themes/nix/home.nix): Noctalia
-# binds, Mod+F maximize, Mod+E files, media keys, Mod+1..9 workspaces. The window look (borders, title bars, blur, animations) comes
-# from the current theme's frame, so neither is set here.
+# binds, Mod+F maximize, Mod+E files, media keys, Mod+1..9 workspaces. The
+# window look (borders, title bars, blur, animations) comes from the frame
+# penumbra renders (programs.penumbra.frame in noctalia.nix), so neither is
+# set here.
 # Written to ~/.config/umbriel/config.toml; changes apply live on save.
 # Reference: https://docs.noctalia.dev/umbriel/
 # List windows (to find app ids for rules) with `umbriel windows`.

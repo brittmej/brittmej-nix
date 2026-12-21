@@ -3,21 +3,28 @@
 # Noctalia shell (bar, dock, launcher, notifications, lock screen, wallpaper
 # and desktop widgets) and penumbra, which switches themes at runtime.
 #
-# The shared base settings come from the brittfred flake. Palette, bar, dock
-# layout, desktop widgets, wallpaper, font and the Umbriel window look come
-# from the current theme (github.com/alfredricker/brittfred-themes, pulled
-# hourly into ~/.local/share/penumbra, so new themes need no rebuild):
+# The shared base settings come from the brittfred flake. A theme is only a
+# look: colors, light/dark, wallpaper, font, and how the bar and dock look
+# (github.com/alfredricker/brittfred-themes, pulled hourly into
+# ~/.local/share/penumbra, so new themes need no rebuild). Her window style,
+# bar contents, dock behaviour and desktop widgets are hers (below) and stay
+# put whichever theme is applied.
 #   penumbra list                 themes (or Mod+Shift+T for the picker)
-#   penumbra apply cupertino      switch
-#   penumbra set frame mac        change one piece
+#   penumbra apply cupertino      switch theme
+#   penumbra set palette <id>     change one piece of it
+#   penumbra set frame glass      try another window style (keeps it)
 #   penumbra current              what is applied
 # Settings-GUI changes (Mod+Comma) go to ~/.local/state/noctalia/settings.toml
-# and win over everything until the next theme change.
+# and win over this file. Look changes (bar/dock style, colors) last until the
+# next theme change; layout and behaviour changes stay.
 # Reference: https://docs.noctalia.dev/noctalia/
 {
   programs.penumbra = {
     enable = true;
-    defaultTheme = "cupertino"; # menu bar + dock, traffic-light title bars
+    defaultTheme = "cupertino"; # plum, Mac-style menu bar and dock
+    # Mac windows: traffic-light title bars, soft shadows, pop-in animation.
+    # (She can try others from the theme picker's Windows row.)
+    frame = "mac";
     # ghostty.nix sets `theme = noctalia`, which this template writes.
     extraTemplates = [ "ghostty" ];
   };
@@ -26,14 +33,48 @@
     weather.unit = "imperial"; # metric | imperial
     location.auto_locate = true; # NYC <-> LA: weather and sunrise follow her
 
-    # The theme owns the dock's look; the pinned apps are hers.
-    dock.pinned = [
-      "chromium-browser"
-      "dev.noctalia.luciole"
-      "feishin"
-      "sandhouse"
-      "software-update"
-    ];
+    # Mac-style menu bar along the top. The theme decides how it looks; what
+    # is on it is set here. (Desktop widgets: arrange with Mod+Shift+D.)
+    bar = {
+      order = [ "menubar" ];
+      menubar = {
+        position = "top";
+        start = [
+          "launcher"
+          "active-window"
+        ];
+        center = [ ];
+        end = [
+          "media"
+          "dmopp/nixos-updates:updates" # update count; click for details
+          "tray"
+          "network"
+          "bluetooth"
+          "volume"
+          "penumbra/picker:button" # theme picker
+          "control-center"
+          "clock"
+        ];
+      };
+    };
+
+    # Dock at the bottom, always visible; windows stop at its edge.
+    dock = {
+      enabled = true;
+      position = "bottom";
+      auto_hide = false;
+      smart_auto_hide = false;
+      reserve_space = true;
+      show_running = true;
+      launcher_position = "start";
+      pinned = [
+        "chromium-browser"
+        "dev.noctalia.luciole"
+        "feishin"
+        "sandhouse"
+        "software-update"
+      ];
+    };
 
     # Chromium's toolbar color: the BrowserThemeColor policy, set to the
     # theme's surface color (the file is made writable in
