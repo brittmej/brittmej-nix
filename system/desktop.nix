@@ -1,4 +1,4 @@
-{ pkgs, username, ... }:
+{ lib, pkgs, username, ... }:
 {
   # Umbriel + Noctalia desktop from the penumbra flake: the Noctalia login
   # screen (it follows her theme) and the noctalia.cachix.org binary cache.
@@ -15,6 +15,8 @@
   programs.fish.enable = true; # her login shell (adds it to /etc/shells)
   programs.firefox.enable = true; # a second browser; Chromium is the main one
 
+  programs.sandhouse.enable = true; # sandhouse flake
+
   # Phone pairing (was GSConnect under GNOME); opens ports 1714-1764.
   programs.kdeconnect.enable = true;
 
@@ -28,7 +30,23 @@
   # Calendar files open Google Calendar (a Chromium app window, defined in
   # home/programs/noctalia.nix). Right-clicking a day in Noctalia's calendar
   # launches this, which is how events get added.
-  xdg.mime.defaultApplications."text/calendar" = "google-calendar.desktop";
+  # Videos open in Celluloid (hardware decoding: home/programs/celluloid.nix).
+  xdg.mime.defaultApplications = {
+    "text/calendar" = "google-calendar.desktop";
+  }
+  // lib.genAttrs [
+    "video/mp4"
+    "video/x-matroska"
+    "video/webm"
+    "video/quicktime"
+    "video/x-msvideo"
+    "video/mpeg"
+    "video/ogg"
+    "video/x-flv"
+    "video/x-ms-wmv"
+    "video/3gpp"
+    "video/mp2t"
+  ] (_: "io.github.celluloid_player.Celluloid.desktop");
 
   # Chromium's toolbar color follows the penumbra theme: Noctalia renders the
   # BrowserThemeColor policy into this file (home/programs/noctalia.nix), so
@@ -56,6 +74,7 @@
     ghostty # terminal (Mod+Return)
     loupe # images
     papers # PDFs
+    celluloid # videos (mpv inside)
     gnome-calculator
     gnome-text-editor
   ];

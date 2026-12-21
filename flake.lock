@@ -211,7 +211,28 @@
         "disko": "disko",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "penumbra": "penumbra"
+        "penumbra": "penumbra",
+        "sandhouse": "sandhouse"
+      }
+    },
+    "sandhouse": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796849655,
+        "narHash": "sha256-3+ASwz1Ha8/j4GKCgLCC/6zH1/gkk78aVTBtEASNohk=",
+        "owner": "Rotomodo",
+        "repo": "sandhouse-nix-flake",
+        "rev": "dad2f7a231b0b0da9c809653b91d027878d658d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Rotomodo",
+        "repo": "sandhouse-nix-flake",
+        "type": "github"
       }
     },
     "umbriel": {

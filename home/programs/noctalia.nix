@@ -31,6 +31,7 @@
       "chromium-browser"
       "dev.noctalia.luciole"
       "feishin"
+      "sandhouse"
       "software-update"
     ];
 

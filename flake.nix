@@ -16,6 +16,9 @@
     # Our shared look: themes, wallpapers (read at runtime) and the Nix side
     # both machines share (keybinds, fonts, icon themes).
     brittfred.url = "github:alfredricker/brittfred-themes";
+    # SandHouse desktop app (also on fred's machine).
+    sandhouse.url = "github:Rotomodo/sandhouse-nix-flake";
+    sandhouse.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
@@ -36,6 +39,7 @@
           disko.nixosModules.disko
           inputs.penumbra.nixosModules.default
           inputs.brittfred.nixosModules.default
+          inputs.sandhouse.nixosModules.default
           ./system/configuration.nix
 
           home-manager.nixosModules.home-manager

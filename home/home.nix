@@ -9,6 +9,7 @@
     ./programs/fish.nix
     ./programs/starship.nix
     ./programs/bottom.nix
+    ./programs/celluloid.nix
   ];
 
   home.username = username;
