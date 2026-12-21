@@ -1,10 +1,36 @@
-{ config, pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
-  home.packages = with pkgs; [    
+  home.packages = with pkgs; [
     
     # gaming
     modrinth-app # minecraft modding launcher
     jdk25 # java lib for minecraft on nix
     feishin # music player
     nicotine-plus # p2p files
+
+
+  ];
+
+  programs.chromium = {
+    enable = true;
+    extensions = [
+      { id = "cjpalhdlnbpafiamejdnhcphjbkeiagm"; } # uBlock Origin
+      { id = "nngceckbapebfimnlniiiahkandclblb"; } # Bitwarden
+    ];
+  };
+
+  programs.git = {
+    enable = true;
+    settings = {
+      # Software Update commits flake.lock as her (system/updates.nix).
+      user.name = "brittmej";
+      user.email = "brittmej@users.noreply.github.com";
+      merge.conflictstyle = "diff3";
+      diff.colorMoved = "default";
+      pull.ff = "only";
+      push.autoSetupRemote = true;
+      init.defaultBranch = "main";
+    };
+  };
+}

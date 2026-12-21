@@ -8,7 +8,9 @@
   imports = [
     ./boot.nix
     ./disko.nix
-    ./desktop.nix # Umbriel + Noctalia (replaces gnome.nix)
+    ./desktop.nix # Umbriel + Noctalia
+    ./navidrome.nix
+    ./updates.nix # Software Update / `nixos-update`
   ];
 
   # Hardware detection. Generated at install time by:
@@ -78,11 +80,9 @@
     description = username; # display name on the login/user menu
     extraGroups = [
       "networkmanager"
-      "wheel"
-      "docker"
+      "wheel" # sudo, needed to install updates
       "audio"
-      "jackaudio"
-      "i2c"
+      "i2c" # monitor brightness (desktop.nix)
     ];
     shell = pkgs.fish;
     # Only needed for admin prompts (e.g. adding a printer); she can change it

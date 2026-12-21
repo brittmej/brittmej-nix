@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "brittfred": {
+      "locked": {
+        "lastModified": 1797735185,
+        "narHash": "sha256-jxYGk0p7XFlGDkCr6oonRy3os5UalHC2I2Var1eVuzg=",
+        "owner": "alfredricker",
+        "repo": "brittfred-themes",
+        "rev": "5fc246b71f6ed16e905a75b61e8db8ee216a0b1f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "alfredricker",
+        "repo": "brittfred-themes",
+        "type": "github"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -177,11 +192,11 @@
         "umbriel": "umbriel"
       },
       "locked": {
-        "lastModified": 1797660212,
-        "narHash": "sha256-XFRrWWd7S7Jhfzxj2Evb929TcCY4ObamzMh5lacUpX0=",
+        "lastModified": 1797726954,
+        "narHash": "sha256-1s815SuuNXEQo14PyrLTfFC+k8VGYxrlkrwW+l7550U=",
         "owner": "alfredricker",
         "repo": "penumbra",
-        "rev": "91b1b3e3b88d1f6ad40463ae06569ed3719436bc",
+        "rev": "4694506abb47d903ea31938c2973595afec7216b",
         "type": "github"
       },
       "original": {
@@ -192,6 +207,7 @@
     },
     "root": {
       "inputs": {
+        "brittfred": "brittfred",
         "disko": "disko",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",

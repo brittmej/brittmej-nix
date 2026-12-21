@@ -25,18 +25,11 @@
       set -g fish_color_error red
       set -g fish_color_param normal
 
-      # cuda env vars
-      set -gx LD_LIBRARY_PATH /run/opengl-driver/lib $LD_LIBRARY_PATH
-      set -gx TRITON_LIBCUDA_PATH /run/opengl-driver/lib
-
       # Suppress greeting
       set -g fish_greeting
 
       # User scripts
       fish_add_path ~/.local/bin
-
-      # C++ stdlib for Python native extensions (numpy, etc.) on NixOS
-      set -gx LD_LIBRARY_PATH ${pkgs.stdenv.cc.cc.lib}/lib $LD_LIBRARY_PATH
 
       # FZF defaults
       set -gx FZF_DEFAULT_OPTS "--reverse --height 40% --border"
@@ -112,6 +105,7 @@
           TERM=xterm-256color command ssh $argv
         '';
       };
+    };
 
     shellAliases = {
       # Shell
@@ -125,7 +119,8 @@
       bloat = "nix path-info -Sh /run/current-system";
       cleanram = "sudo sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'";
       trimall = "sudo fstrim -va";
-      rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#nixos";
+      rebuild = "sudo nixos-rebuild switch --flake /etc/nixos#brittmej";
+      update = "nixos-update"; # pull, update, rebuild, push (Software Update)
       # CLI replacements
       ls = "eza --icons";
       l = "eza -lF --time-style=long-iso --icons";
@@ -149,6 +144,16 @@
       moon = "curl -s wttr.in/Moon";
     };
   };
+
+  # Tools the aliases and functions above use.
+  home.packages = with pkgs; [
+    eza
+    bat
+    fd
+    ripgrep
+    fzf
+    grc
+  ];
 
   programs.zoxide = {
     enable = true;

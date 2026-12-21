@@ -62,16 +62,25 @@
     enable32Bit = true;
   };
   hardware.nvidia = {
-    open = true;
+    open = true; # Ada supports (and NVIDIA recommends) the open kernel module
     modesetting.enable = true;
+    # Save VRAM to disk across suspend, so the desktop comes back intact
+    # instead of garbled or black on Wayland.
+    powerManagement.enable = true;
     nvidiaSettings = false;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
   };
 
-  # --- CPU: Ryzen 7 7700 ---
+  # --- CPU: Ryzen 7 7700 / board: Gigabyte A620I AX ---
+  # Everything else on the board (Realtek 2.5GbE, AMD RZ616 = MediaTek
+  # MT7922 Wi-Fi 6E + Bluetooth, Realtek audio, USB) uses in-kernel drivers
+  # and redistributable firmware, picked up by facter.json. The MT7922 had a
+  # Wi-Fi TX regression on fred's machine after a kernel bump (see fred's
+  # NOTES.md); if Wi-Fi connects but passes no traffic after an update, boot
+  # the previous generation.
   hardware.cpu.amd.updateMicrocode = true;
   hardware.enableRedistributableFirmware = true;
 
-  # Firmware updates (BIOS, peripherals) via `fwupdmgr`, also from GNOME Software.
+  # Firmware updates (peripherals; Gigabyte BIOS updates go through Q-Flash) via `fwupdmgr`.
   services.fwupd.enable = true;
 }
