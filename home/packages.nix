@@ -8,7 +8,7 @@
     jdk25 # java lib for minecraft on nix
     feishin # music player
     nicotine-plus # p2p files
-
+    kate
 
   ];
 
