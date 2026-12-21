@@ -1,10 +1,8 @@
 { pkgs, ... }:
 
-# Umbriel compositor: her binds and window rules. The shared base comes from
-# the brittfred flake (brittfred-themes/nix/home.nix): dwindle tiling (each
-# new window splits the focused one; Mod+R flips the split, Mod+V floats,
-# Mod+F maximizes), Noctalia binds, Mod+E files, media keys, Mod+1..9
-# workspaces. The window look (borders, title bars, blur, animations) comes
+# Umbriel compositor: her binds, layout and window rules. The shared base
+# comes from the brittfred flake (brittfred-themes/nix/home.nix): Noctalia
+# binds, Mod+F maximize, Mod+E files, media keys, Mod+1..9 workspaces. The window look (borders, title bars, blur, animations) comes
 # from the current theme's frame, so neither is set here.
 # Written to ~/.config/umbriel/config.toml; changes apply live on save.
 # Reference: https://docs.noctalia.dev/umbriel/
@@ -28,6 +26,10 @@ in
   home.packages = [ screenshot ];
 
   programs.umbriel.settings = {
+    # Free-floating, overlapping windows like macOS (the base tiles). Drag a
+    # window to a screen edge or corner to snap it to that half or quarter.
+    layout.mode = "stacking";
+
     # Top-left hot corner opens the workspace overview.
     hot_corners.top_left = {
       enabled = true;
