@@ -49,6 +49,10 @@
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIME9Bmh6fg68kew2hciqg+gKIqhw0/vBB76i7UQlkAIE fred" # fred
   ];
 
+  # --- PROGRAMS ---
+  # necessary for minecraft
+  programs.nix-ld.enable = true;
+
   # --- NETWORKING ---
   networking.hostName = "brittmej";
   networking.networkmanager.enable = true;
