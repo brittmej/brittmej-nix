@@ -84,6 +84,9 @@
       "audio"
       "i2c" # monitor brightness (desktop.nix)
     ];
+    openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIME9Bmh6fg68kew2hciqg+gKIqhw0/vBB76i7UQlkAIE fred"
+    ];
     shell = pkgs.fish;
     # Only needed for admin prompts (e.g. adding a printer); she can change it
     # in Settings → System → Users.
