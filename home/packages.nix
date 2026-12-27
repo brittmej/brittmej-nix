@@ -17,7 +17,7 @@
     vectorcraft # illustrator
     filmcraft # premiere pro
     lightcraft
-    texturecraft
+    # texturecraft
     wordcraft # miscrosoft word
   ];
 
