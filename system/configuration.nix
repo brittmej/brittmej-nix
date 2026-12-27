@@ -8,6 +8,7 @@
   imports = [
     ./boot.nix
     ./disko.nix
+    ./network.nix
     ./desktop.nix # Umbriel + Noctalia
     ./navidrome.nix
     ./updates.nix # Software Update / `nixos-update`
@@ -36,15 +37,7 @@
   # --- REMOTE ADMIN ---
   # Updates are pushed from fred's machine over the tailnet:
   #   nixos-rebuild switch --flake .#brittmej --target-host root@brittmej
-  services.tailscale.enable = true;
-  services.openssh = {
-    enable = true;
-    settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
-      PermitRootLogin = "prohibit-password";
-    };
-  };
+  # Tailscale and SSH themselves are set up in network.nix.
   users.users.root.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIME9Bmh6fg68kew2hciqg+gKIqhw0/vBB76i7UQlkAIE fred" # fred
   ];
@@ -52,10 +45,6 @@
   # --- PROGRAMS ---
   # necessary for minecraft
   programs.nix-ld.enable = true;
-
-  # --- NETWORKING ---
-  networking.hostName = "brittmej";
-  networking.networkmanager.enable = true;
 
   # --- LOCALE / TIME ---
   time.timeZone = lib.mkDefault "America/Los_Angeles";

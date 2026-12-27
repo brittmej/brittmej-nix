@@ -15,7 +15,7 @@
       # Group albums by directory instead of by tags, so tracks with
       # inconsistent album artist/date tags don't split an album.
       PID.Album = "folder";
-      # Listen on all interfaces; the firewall below only lets Tailscale in.
+      # Listen on all interfaces; the firewall (network.nix) only lets Tailscale in.
       Address = "0.0.0.0";
       Port = 4533;
     };
@@ -31,8 +31,4 @@
     group = "users";
     mode = "0755";
   };
-
-  # Reachable from phones and fred's machine over Tailscale, not from the LAN
-  # or internet.
-  networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 4533 ];
 }
