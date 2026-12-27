@@ -12,6 +12,13 @@
     kdePackages.kate # text editor (KDE)
     localsend # file share
 
+    # adobe clones
+    photocraft # photoshop
+    vectorcraft # illustrator
+    filmcraft
+    lightcraft
+    texturecraft
+    wordcraft # miscrosoft word
   ];
 
   programs.chromium = {
