@@ -15,7 +15,7 @@
     # adobe clones
     photocraft # photoshop
     vectorcraft # illustrator
-    filmcraft
+    filmcraft # premiere pro
     lightcraft
     texturecraft
     wordcraft # miscrosoft word
