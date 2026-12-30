@@ -7,6 +7,7 @@
     modrinth-app # minecraft modding launcher
     jdk25 # java lib for minecraft on nix
     eden # switch emulator
+    moonlight-qt # play games streamed from fred's PC (add host: nixos)
     feishin # music player
     nicotine-plus # p2p files
     kdePackages.kate # text editor (KDE)

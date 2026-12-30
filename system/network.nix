@@ -9,6 +9,7 @@
     # Reachable over Tailscale, not from the LAN or internet.
     firewall.interfaces."tailscale0".allowedTCPPorts = [
       4533 # navidrome
+      25565 # minecraft lan
     ];
   };
 
